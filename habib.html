@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Simple Bus Ticket Booking</title>
+<style>
+    body{
+        font-family: Arial;
+        margin: 0;
+        background: #e8e8e8;
+    }
+    .navbar{
+        background: #1b8ad8;
+        padding: 15px;
+        text-align: center;
+    }
+    .navbar a{
+        color: white;
+        margin: 10px;
+        text-decoration: none;
+        font-size: 18px;
+    }
+    .box{
+        width: 85%;
+        background: white;
+        margin: 20px auto;
+        padding: 20px;
+        border-radius: 5px;
+    }
+    input, select, textarea{
+        width: 100%;
+        padding: 8px;
+        margin: 6px 0;
+        border: 1px solid gray;
+        border-radius: 4px;
+    }
+    button{
+        padding: 10px 20px;
+        background: #1b8ad8;
+        color: white;
+        border: none;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+    table{
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    th, td{
+        border: 1px solid gray;
+        padding: 10px;
+        text-align: center;
+    }
+    th{
+        background: #1b8ad8;
+        color: white;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <a href="#login">Login</a>
+    <a href="#register">Register</a>
+    <a href="#home">Home</a>
+    <a href="#buslist">Bus List</a>
+    <a href="#booking">Booking</a>
+    <a href="#contact">Contact</a>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="box">
+    <h2>Login</h2>
+    <input type="text" id="loginUser" placeholder="Username">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p id="loginMsg" style="color:green; margin-top:8px;"></p>
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="box">
+    <h2>Register</h2>
+    <input type="text" id="regUser" placeholder="Choose Username">
+    <input type="password" id="regPass" placeholder="Choose Password">
+    <button onclick="registerUser()">Register</button>
+    <p id="regMsg" style="color:green; margin-top:8px;"></p>
+</div>
+
+<!-- HOME -->
+<div id="home" class="box">
+    <h2 style="text-align:center;">Welcome to Bus Ticket Booking</h2>
+</div>
+
+<!-- BUS LIST -->
+<div id="buslist" class="box">
+    <h2>Available Buses</h2>
+
+    <table>
+        <tr>
+            <th>Bus Name</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Time</th>
+            <th>Seats</th>
+        </tr>
+        <tr>
+            <td>Green Line</td>
+            <td>Dhaka</td>
+            <td>Chittagong</td>
+            <td>8:00 AM</td>
+            <td>40</td>
+        </tr>
+        <tr>
+            <td>Hanif</td>
+            <td>Dhaka</td>
+            <td>Khulna</td>
+            <td>10:00 AM</td>
+            <td>45</td>
+        </tr>
+        <tr>
+            <td>Shyamoli</td>
+            <td>Dhaka</td>
+            <td>Rajshahi</td>
+            <td>2:00 PM</td>
+            <td>42</td>
+        </tr>
+    </table>
+</div>
+
+<!-- BOOKING -->
+<div id="booking" class="box">
+    <h2>Book Your Ticket</h2>
+
+    <form id="bookForm">
+        <label>Full Name</label>
+        <input type="text" id="name" required>
+
+        <label>Email</label>
+        <input type="email" id="email" required>
+
+        <label>Phone Number</label>
+        <input type="text" id="phone" required>
+
+        <label>Select Bus</label>
+        <select id="bus">
+            <option value="">Choose Bus</option>
+            <option>Green Line (Dhaka → Chittagong)</option>
+            <option>Hanif (Dhaka → Khulna)</option>
+            <option>Shyamoli (Dhaka → Rajshahi)</option>
+        </select>
+
+        <label>Journey Date</label>
+        <input type="date" id="date">
+
+        <label>Number of Tickets</label>
+        <input type="number" id="tickets" min="1" max="10">
+
+        <button type="button" onclick="submitBooking()">Submit Booking</button>
+    </form>
+
+    <p id="result" style="font-weight:bold; color:green; margin-top:10px;"></p>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="box">
+    <h2>Contact Us</h2>
+    <p>Email: support@busticket.com</p>
+    <p>Phone: +880 1234 567890</p>
+
+    <textarea rows="5" placeholder="Write your message"></textarea>
+    <button>Send</button>
+</div>
+
+<!-- SIMPLE JAVASCRIPT -->
+<script>
+var savedUser = "";
+var savedPass = "";
+
+function registerUser(){
+    savedUser = document.getElementById("regUser").value;
+    savedPass = document.getElementById("regPass").value;
+
+    if(savedUser == "" || savedPass == ""){
+        alert("Please fill all fields!");
+        return;
+    }
+
+    document.getElementById("regMsg").innerHTML = "Registration successful!";
+}
+
+function login(){
+    var u = document.getElementById("loginUser").value;
+    var p = document.getElementById("loginPass").value;
+
+    if(u == savedUser && p == savedPass){
+        document.getElementById("loginMsg").innerHTML = "Login successful!";
+    } else {
+        document.getElementById("loginMsg").style.color = "red";
+        document.getElementById("loginMsg").innerHTML = "Invalid username or password!";
+    }
+}
+
+function submitBooking(){
+    var name = document.getElementById("name").value;
+    var bus = document.getElementById("bus").value;
+    var date = document.getElementById("date").value;
+
+    if(name == "" || bus == "" || date == ""){
+        alert("Please fill all fields!");
+        return;
+    }
+
+    document.getElementById("result").innerHTML =
+        "Thank you " + name + "! Your ticket for " + bus + " on " + date + " is booked.";
+}
+</script>
+
+</body>
+</html>
